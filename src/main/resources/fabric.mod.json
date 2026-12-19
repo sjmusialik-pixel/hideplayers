@@ -9,7 +9,7 @@
     "client": ["com.example.hideplayers.HidePlayersClient"]
   },
   "mixins": [
-    { "config": "hideplayers.mixins.json", "environment": "client" }
+  { "config": "hideplayers.client.mixins.json", "environment": "client" }
   ],
   "depends": {
     "fabricloader": ">=0.16.0",
