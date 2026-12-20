@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "EntityRenderDispatcherMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "AbstractBoatEntityMixin",
+    "EntityMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
