@@ -8,9 +8,10 @@ import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.registry.tag.EntityTypeTags;
+import net.minecraft.entity.vehicle.AbstractBoatEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import org.lwjgl.glfw.GLFW;
@@ -19,18 +20,17 @@ public class HidePlayersClient implements ClientModInitializer {
     public static boolean hidden = false;
     private static KeyBinding toggleKey;
 
-    /** Czy ten byt ma być niewidoczny i pomijany w interakcjach. */
     public static boolean shouldIgnore(Entity e) {
         if (!hidden) return false;
-        // działamy tylko na bytach po stronie klienta (nie na serwerze wewnętrznym)
-        if (!e.getWorld().isClient) return false;
+        // tylko byty w świecie klienta (nie na wewnętrznym serwerze)
+        if (!(e.getWorld() instanceof ClientWorld)) return false;
 
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || e == mc.player) return false;
 
         if (e instanceof PlayerEntity) return true;
 
-        if (e.getType().isIn(EntityTypeTags.BOATS)) {
+        if (e instanceof AbstractBoatEntity) {
             // własna łódź zostaje widoczna
             if (mc.player.getVehicle() == e) return false;
             for (Entity passenger : e.getPassengerList()) {
