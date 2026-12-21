@@ -6,7 +6,8 @@
     "EntityRenderDispatcherMixin",
     "LivingEntityMixin",
     "AbstractBoatEntityMixin",
-    "EntityMixin"
+    "EntityMixin",
+    "WorldMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
