@@ -14,16 +14,20 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.vehicle.AbstractBoatEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class HidePlayersClient implements ClientModInitializer {
     public static boolean hidden = false;
     private static KeyBinding toggleKey;
 
+    private static final KeyBinding.Category CATEGORY =
+            KeyBinding.Category.create(Identifier.of("hideplayers", "main"));
+
     public static boolean shouldIgnore(Entity e) {
         if (!hidden) return false;
         // tylko byty w świecie klienta (nie na wewnętrznym serwerze)
-        if (!(e.getWorld() instanceof ClientWorld)) return false;
+        if (!(e.getEntityWorld() instanceof ClientWorld)) return false;
 
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || e == mc.player) return false;
@@ -48,7 +52,7 @@ public class HidePlayersClient implements ClientModInitializer {
                 "key.hideplayers.toggle",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_M,
-                "category.hideplayers"));
+                CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.wasPressed()) {
